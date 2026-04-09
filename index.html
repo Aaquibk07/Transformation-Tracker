@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Transformation App</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- Home Page -->
+<div id="home" class="page active">
+    <h1>AI Transformation App</h1>
+    <p class="subtitle">Discipline. Faith. Consistency. Success.</p>
+
+    <div class="grid">
+        <div class="card" onclick="navigate('dashboard')">📊 Dashboard</div>
+        <div class="card" onclick="navigate('meals')">🍽️ Meals</div>
+        <div class="card" onclick="navigate('fasting')">⏳ Fasting</div>
+        <div class="card" onclick="navigate('workout')">🏋️ Workout</div>
+        <div class="card" onclick="navigate('prayer')">🕌 Prayer</div>
+        <div class="card" onclick="navigate('health')">❤️ Health</div>
+        <div class="card" onclick="navigate('ai')">🤖 AI Coach</div>
+        <div class="card" onclick="navigate('profile')">👤 Profile</div>
+    </div>
+</div>
+
+<!-- Dashboard -->
+<div id="dashboard" class="page">
+    <button class="back-btn" onclick="navigate('home')">← Back</button>
+    <h2>Progress Dashboard</h2>
+    <canvas id="weightChart"></canvas>
+    <input type="number" id="weightInput" placeholder="Enter Weight (kg)">
+    <button onclick="addWeight()">Save</button>
+</div>
+
+<!-- Meals -->
+<div id="meals" class="page">
+    <button class="back-btn" onclick="navigate('home')">← Back</button>
+    <h2>AI Meal Planner</h2>
+    <button onclick="generateMealPlan()">Get AI Meal Plan</button>
+    <div id="mealResults"></div>
+</div>
+
+<!-- Fasting -->
+<div id="fasting" class="page">
+    <button class="back-btn" onclick="navigate('home')">← Back</button>
+    <h2>Intermittent Fasting Tracker</h2>
+    <input type="date" id="fastDate">
+    <input type="time" id="fastStart">
+    <input type="time" id="fastEnd">
+    <button onclick="saveFasting()">Save</button>
+</div>
+
+<!-- Workout -->
+<div id="workout" class="page">
+    <button class="back-btn" onclick="navigate('home')">← Back</button>
+    <h2>AI Workout Planner</h2>
+    <button onclick="generateWorkout()">Get Recommendation</button>
+    <div id="workoutResults"></div>
+</div>
+
+<!-- Prayer -->
+<div id="prayer" class="page">
+    <button class="back-btn" onclick="navigate('home')">← Back</button>
+    <h2>Prayer Tracker</h2>
+    <div id="prayerList"></div>
+    <h3>Daily Dua</h3>
+    <p id="dailyDua"></p>
+</div>
+
+<!-- Health -->
+<div id="health" class="page">
+    <button class="back-btn" onclick="navigate('home')">← Back</button>
+    <h2>Health Calculators</h2>
+    <input type="number" id="height" placeholder="Height (cm)">
+    <input type="number" id="weight" placeholder="Weight (kg)">
+    <button onclick="calculateBMI()">Calculate BMI</button>
+    <p id="bmiResult"></p>
+</div>
+
+<!-- AI Coach -->
+<div id="ai" class="page">
+    <button class="back-btn" onclick="navigate('home')">← Back</button>
+    <h2>AI Coach Chatbot</h2>
+    <input type="text" id="chatInput" placeholder="Ask anything...">
+    <button onclick="chatbot()">Ask</button>
+    <p id="chatOutput"></p>
+</div>
+
+<!-- Profile -->
+<div id="profile" class="page">
+    <button class="back-btn" onclick="navigate('home')">← Back</button>
+    <h2>My Profile</h2>
+    <input type="text" id="name" placeholder="Name">
+    <input type="number" id="age" placeholder="Age">
+    <input type="number" id="targetWeight" placeholder="Target Weight">
+    <button onclick="saveProfile()">Save</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
